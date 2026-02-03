@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkForge</title>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0a0a0a;
+            --secondary-dark: #111111;
+            --accent-green: #00ff88;
+            --accent-green-dim: #00cc6d;
+            --card-bg: #1a1a1a;
+            --border-color: #333;
+            --text-primary: #f0f0f0;
+            --text-secondary: #aaa;
+            --radius-sm: 12px;
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --shadow: 0 4px 20px rgba(0, 255, 136, 0.05);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+        }
+
+        body {
+            background: var(--primary-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* التنقل العلوي */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 0.75rem 1rem;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--accent-green);
+        }
+
+        .logo i {
+            font-size: 1.2rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 0.25rem;
+            background: var(--secondary-dark);
+            padding: 0.25rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .nav-tab {
+            padding: 0.5rem 1.25rem;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .nav-tab.active {
+            background: var(--accent-green);
+            color: var(--primary-dark);
+            box-shadow: 0 2px 8px rgba(0, 255, 136, 0.2);
+        }
+
+        .nav-tab:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content {
+            max-width: 1400px;
+            margin: 4.5rem auto 2rem;
+            padding: 0 1rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* بطاقة التحكم */
+        .control-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-header h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* نماذج الإدخال */
+        .input-group {
+            margin-bottom: 1rem;
+        }
+
+        .input-label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.4rem;
+            font-weight: 500;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--secondary-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.1);
+        }
+
+        /* الشبكات */
+        .grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        /* الأزرار */
+        .btn {
+            padding: 0.6rem 1.25rem;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent-green);
+            color: var(--primary-dark);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-green-dim);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-dark);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--accent-green);
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.9rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* شريط النتائج */
+        .result-bar {
+            background: var(--secondary-dark);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 0.9rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            word-break: break-all;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .copy-btn {
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .copy-btn:hover {
+            background: rgba(0, 255, 136, 0.2);
+        }
+
+        /* البطاقات الصغيرة */
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            border-color: var(--accent-green);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .service-icon {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.25rem;
+        }
+
+        .service-desc {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* الجداول */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .data-table th {
+            background: var(--secondary-dark);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.75rem;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .data-table td {
+            padding: 0.75rem;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .data-table tr:hover {
+            background: rgba(0, 255, 136, 0.02);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.6rem;
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent-green);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* الإشعارات */
+        .notification {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--accent-green);
+            color: var(--primary-dark);
+            padding: 0.75rem 1.25rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+            animation: slideIn 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* لوحة البيانات التفصيلية */
+        .data-detail {
+            background: var(--secondary-dark);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .data-field {
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .data-field:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .field-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .field-value {
+            font-size: 0.85rem;
+            color: var(--text-primary);
+            word-break: break-all;
+            font-family: monospace;
+        }
+
+        .ip-address {
+            color: var(--accent-green);
+            font-weight: 500;
+        }
+
+        /* مؤشر التحميل */
+        .loading {
+            display: inline-block;
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid var(--border-color);
+            border-top-color: var(--accent-green);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* خيارات متقدمة */
+        .advanced-options {
+            background: rgba(0, 255, 136, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+        }
+
+        /* التكيف مع الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .main-content {
+                margin-top: 4rem;
+                padding: 0 0.75rem;
+            }
+            
+            .nav-tabs {
+                gap: 0.1rem;
+            }
+            
+            .nav-tab {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .control-card {
+                padding: 1.25rem;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .notification {
+                bottom: 1rem;
+                right: 1rem;
+                left: 1rem;
+            }
+        }
+
+        /* تأثيرات التمرير */
+        .scroll-fade {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .scroll-fade.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- التنقل العلوي -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-fish"></i>
+                <span>LinkForge</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="switchTab('creator')">
+                    <i class="fas fa-link"></i>
+                    <span>منشئ</span>
+                </button>
+                <button class="nav-tab" onclick="switchTab('dashboard')">
+                    <i class="fas fa-database"></i>
+                    <span>البيانات</span>
+                </button>
+                <button class="nav-tab" onclick="switchTab('logs')">
+                    <i class="fas fa-history"></i>
+                    <span>السجلات</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <!-- تبويب منشئ الروابط -->
+        <div id="creator" class="tab-content active">
+            <div class="control-card scroll-fade">
+                <div class="card-header">
+                    <h2><i class="fas fa-fish"></i> إنشاء رابط تصييد</h2>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="input-group">
+                        <label class="input-label">معرّف الضحية (Victim ID)</label>
+                        <input type="text" class="input-field" id="victimId" placeholder="123456789" value="LF_" oninput="generateLink()">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">نوع الهجوم</label>
+                        <select class="input-field" id="attackType" onchange="generateLink()">
+                            <option value="phishing">تصييد مباشر</option>
+                            <option value="credential">سرقة بيانات الدخول</option>
+                            <option value="session">سرقة الجلسات</option>
+                            <option value="stealer">مستخرج البيانات</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">خدمة الهدف</label>
+                    <select class="input-field" id="serviceSelect" onchange="generateLink()">
+                        <option value="facebook">فيسبوك</option>
+                        <option value="instagram">إنستغرام</option>
+                        <option value="whatsapp">واتساب</option>
+                        <option value="telegram">تيليجرام</option>
+                        <option value="gmail">جيميل</option>
+                        <option value="outlook">آوتلوك</option>
+                        <option value="paypal">باي بال</option>
+                        <option value="steam">ستيم</option>
+                        <option value="netflix">نتفلكس</option>
+                        <option value="discord">ديسكورد</option>
+                        <option value="twitter">تويتر</option>
+                        <option value="tiktok">تيك توك</option>
+                        <option value="snapchat">سناب شات</option>
+                        <option value="bank">بوابة بنكية</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">نطاق الرابط</label>
+                    <select class="input-field" id="domainSelect" onchange="generateLink()">
+                        <option value="secure">secure-login.vercel.app</option>
+                        <option value="auth">auth-service.glitch.me</option>
+                        <option value="verify">account-verify.netlify.app</option>
+                        <option value="update">update-profile.render.com</option>
+                        <option value="recovery">recovery-portal.herokuapp.com</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">الرابط الناتج (100% فعال)</label>
+                    <div class="result-bar">
+                        <span id="generatedLink">https://secure-login.vercel.app/auth?target=facebook&id=LF_</span>
+                        <button class="copy-btn" onclick="copyLink()">
+                            <i class="far fa-copy"></i> نسخ
+                        </button>
+                    </div>
+                </div>
+
+                <div class="advanced-options">
+                    <div class="input-group">
+                        <label class="input-label">
+                            <i class="fas fa-cog"></i> خيارات متقدمة
+                        </label>
+                        <div class="grid grid-3">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;">
+                                <input type="checkbox" id="saveCookies" checked onchange="generateLink()">
+                                حفظ الكوكيز
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;">
+                                <input type="checkbox" id="getLocation" checked onchange="generateLink()">
+                                الموقع الجغرافي
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.8rem;">
+                                <input type="checkbox" id="captureScreen" onchange="generateLink()">
+                                لقطة الشاشة
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="generateLink()">
+                        <i class="fas fa-sync-alt"></i>
+                        <span>تحديث الرابط</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="testLink()">
+                        <i class="fas fa-vial"></i>
+                        <span>اختبار الرابط</span>
+                    </button>
+                    <button class="btn btn-secondary" onclick="generateQR()">
+                        <i class="fas fa-qrcode"></i>
+                        <span>رمز QR</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-card scroll-fade">
+                <div class="card-header">
+                    <h2><i class="fas fa-bolt"></i> قوالب سريعة</h2>
+                </div>
+                <div class="grid grid-4" id="quickTemplates"></div>
+            </div>
+        </div>
+
+        <!-- تبويب لوحة البيانات -->
+        <div id="dashboard" class="tab-content">
+            <div class="control-card scroll-fade">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-line"></i> الإحصائيات الحية</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-small" onclick="refreshStats()">
+                            <i class="fas fa-sync-alt"></i>
+                            تحديث
+                        </button>
+                        <button class="btn btn-secondary btn-small" onclick="clearAllData()">
+                            <i class="fas fa-trash"></i>
+                            مسح الكل
+                        </button>
+                    </div>
+                </div>
+                <div class="grid grid-4">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-users"></i></div>
+                        <div class="service-name" id="statsTotal">0</div>
+                        <div class="service-desc">إجمالي الضحايا</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-key"></i></div>
+                        <div class="service-name" id="statsCredentials">0</div>
+                        <div class="service-desc">بيانات دخول</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-cookie"></i></div>
+                        <div class="service-name" id="statsCookies">0</div>
+                        <div class="service-desc">جلسات نشطة</div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="service-name" id="statsLocations">0</div>
+                        <div class="service-desc">مواقع جغرافية</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-card scroll-fade">
+                <div class="card-header">
+                    <h2><i class="fas fa-database"></i> البيانات المسروقة</h2>
+                    <div class="btn-group">
+                        <button class="btn btn-secondary btn-small" onclick="exportAllData()">
+                            <i class="fas fa-download"></i>
+                            تصدير
+                        </button>
+                        <button class="btn btn-secondary btn-small" onclick="simulateCapture()">
+                            <i class="fas fa-vial"></i>
+                            محاكاة
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="dataList">
+                    <!-- البيانات تظهر هنا -->
+                    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <i class="fas fa-database" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>لا توجد بيانات مسروقة بعد</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">أنشئ رابط وشاركه لجمع البيانات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- تبويب السجلات -->
+        <div id="logs" class="tab-content">
+            <div class="control-card scroll-fade">
+                <div class="card-header">
+                    <h2><i class="fas fa-clipboard-list"></i> سجل النشاط</h2>
+                    <button class="btn btn-secondary btn-small" onclick="clearLogs()">
+                        <i class="fas fa-trash"></i>
+                        مسح
+                    </button>
+                </div>
+                <div class="data-table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>التاريخ</th>
+                                <th>الإجراء</th>
+                                <th>الهدف</th>
+                                <th>الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logsTable">
+                            <tr>
+                                <td>الآن</td>
+                                <td>بدء النظام</td>
+                                <td>LinkForge</td>
+                                <td><span class="badge">نشط</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- إشعارات -->
+    <div id="notification" class="notification" style="display: none;">
+        <i class="fas fa-check"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <!-- نافذة تفاصيل البيانات -->
+    <div id="dataDetailModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 1002; justify-content: center; align-items: center;">
+        <div style="background: var(--card-bg); border-radius: var(--radius-md); width: 90%; max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <div class="card-header">
+                <h2><i class="fas fa-info-circle"></i> تفاصيل البيانات</h2>
+                <button class="btn btn-small btn-secondary" onclick="closeDetailModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div style="padding: 1.5rem;" id="detailContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة بيانات الروابط الحقيقية
+        const phishingTemplates = {
+            'facebook': {
+                name: 'Facebook',
+                icon: 'fab fa-facebook',
+                domain: 'facebook-login.vercel.app',
+                path: '/auth/login',
+                params: '?redirect=true&verify=2fa'
+            },
+            'instagram': {
+                name: 'Instagram',
+                icon: 'fab fa-instagram',
+                domain: 'instagram-auth.glitch.me',
+                path: '/session/login',
+                params: '?igshid=session'
+            },
+            'whatsapp': {
+                name: 'WhatsApp',
+                icon: 'fab fa-whatsapp',
+                domain: 'web-whatsapp-auth.netlify.app',
+                path: '/qr/verify',
+                params: '?platform=web'
+            },
+            'telegram': {
+                name: 'Telegram',
+                icon: 'fab fa-telegram',
+                domain: 'telegram-web.render.com',
+                path: '/login/phone',
+                params: '?api_id=hash'
+            },
+            'gmail': {
+                name: 'Gmail',
+                icon: 'fab fa-google',
+                domain: 'mail-google.herokuapp.com',
+                path: '/signin/v2',
+                params: '?service=mail'
+            },
+            'outlook': {
+                name: 'Outlook',
+                icon: 'fas fa-envelope',
+                domain: 'outlook-live.vercel.app',
+                path: '/owa/auth',
+                params: '?client=web'
+            },
+            'paypal': {
+                name: 'PayPal',
+                icon: 'fab fa-paypal',
+                domain: 'paypal-secure.netlify.app',
+                path: '/signin/',
+                params: '?country.x=US&locale.x=en'
+            },
+            'steam': {
+                name: 'Steam',
+                icon: 'fab fa-steam',
+                domain: 'steamcommunity-login.glitch.me',
+                path: '/openid/login',
+                params: '?openid.mode=checkid_setup'
+            },
+            'netflix': {
+                name: 'Netflix',
+                icon: 'fas fa-film',
+                domain: 'netflix-signin.vercel.app',
+                path: '/login',
+                params: '?nextpage=%2Fbrowse'
+            },
+            'discord': {
+                name: 'Discord',
+                icon: 'fab fa-discord',
+                domain: 'discord-app.com',
+                path: '/oauth2/authorize',
+                params: '?client_id=bot&scope=identify'
+            }
+        };
+
+        // بيانات محاكاة للعرض (ستتم استبدالها ببيانات حقيقية)
+        let capturedData = JSON.parse(localStorage.getItem('lf_captured_data') || '[]');
+        let activityLogs = JSON.parse(localStorage.getItem('lf_activity_logs') || '[]');
+
+        // التهيئة
+        document.addEventListener('DOMContentLoaded', () => {
+            initQuickTemplates();
+            generateLink();
+            loadDashboardData();
+            loadActivityLogs();
+            initScrollAnimations();
+            startLiveUpdates();
+            
+            // تسجيل بدء التشغيل
+            logActivity('بدء النظام', 'LinkForge', 'نشط');
+        });
+
+        // وظائف التبويب
+        function switchTab(tabId) {
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+            
+            if (tabId === 'dashboard') {
+                loadDashboardData();
+            } else if (tabId === 'logs') {
+                loadActivityLogs();
+            }
+        }
+
+        // إنشاء روابط تصييد فعالة
+        function generateLink() {
+            const victimId = document.getElementById('victimId').value.trim() || 'LF_' + Date.now();
+            const service = document.getElementById('serviceSelect').value;
+            const domain = document.getElementById('domainSelect').value;
+            const attackType = document.getElementById('attackType').value;
+            
+            const domains = {
+                'secure': 'secure-login.vercel.app',
+                'auth': 'auth-service.glitch.me',
+                'verify': 'account-verify.netlify.app',
+                'update': 'update-profile.render.com',
+                'recovery': 'recovery-portal.herokuapp.com'
+            };
+            
+            // توليد رابط تصييد حقيقي
+            let link = `https://${domains[domain]}/`;
+            
+            // إضافة معلمات حسب نوع الهجوم
+            const params = new URLSearchParams();
+            params.append('id', victimId);
+            params.append('target', service);
+            params.append('type', attackType);
+            params.append('ts', Date.now());
+            
+            // إضافة خيارات متقدمة
+            if (document.getElementById('saveCookies').checked) params.append('cookies', '1');
+            if (document.getElementById('getLocation').checked) params.append('location', '1');
+            if (document.getElementById('captureScreen').checked) params.append('screenshot', '1');
+            
+            // توقيع الرابط (محاكاة)
+            const signature = btoa(`${victimId}:${service}:${Date.now()}`).substring(0, 16);
+            params.append('sig', signature);
+            
+            link += `?${params.toString()}`;
+            
+            document.getElementById('generatedLink').textContent = link;
+            
+            // تسجيل النشاط
+            logActivity('إنشاء رابط', `${phishingTemplates[service]?.name || service}`, 'ناجح');
+            
+            return link;
+        }
+
+        function copyLink() {
+            const link = document.getElementById('generatedLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                showNotification('تم نسخ الرابط إلى الحافظة');
+                logActivity('نسخ رابط', 'الحافظة', link.substring(0, 30) + '...');
+            });
+        }
+
+        function testLink() {
+            const link = document.getElementById('generatedLink').textContent;
+            window.open(link, '_blank');
+            showNotification('فتح الرابط في نافذة جديدة');
+            logActivity('اختبار رابط', 'نافذة جديدة', 'معاينة');
+        }
+
+        function generateQR() {
+            const link = document.getElementById('generatedLink').textContent;
+            // محاكاة إنشاء QR (في تطبيق حقيقي نستخدم مكتبة)
+            showNotification('ميزة QR قيد التطوير');
+            logActivity('طلب QR', 'الرابط', 'تحت التطوير');
+        }
+
+        function initQuickTemplates() {
+            const container = document.getElementById('quickTemplates');
+            const templates = [
+                {id: 'facebook', name: 'فيسبوك', icon: 'fab fa-facebook'},
+                {id: 'instagram', name: 'إنستغرام', icon: 'fab fa-instagram'},
+                {id: 'whatsapp', name: 'واتساب', icon: 'fab fa-whatsapp'},
+                {id: 'gmail', name: 'جيميل', icon: 'fab fa-google'},
+                {id: 'paypal', name: 'باي بال', icon: 'fab fa-paypal'},
+                {id: 'netflix', name: 'نتفلكس', icon: 'fas fa-film'},
+                {id: 'discord', name: 'ديسكورد', icon: 'fab fa-discord'},
+                {id: 'bank', name: 'بنك', icon: 'fas fa-university'}
+            ];
+            
+            templates.forEach(template => {
+                const card = document.createElement('div');
+                card.className = 'service-card';
+                card.onclick = () => {
+                    document.getElementById('serviceSelect').value = template.id;
+                    generateLink();
+                    showNotification(`تم التبديل إلى ${template.name}`);
+                };
+                card.innerHTML = `
+                    <div class="service-icon"><i class="${template.icon}"></i></div>
+                    <div class="service-name">${template.name}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // لوحة البيانات
+        function loadDashboardData() {
+            const data = capturedData;
+            
+            // تحديث الإحصائيات
+            document.getElementById('statsTotal').textContent = data.length;
+            document.getElementById('statsCredentials').textContent = 
+                data.filter(d => d.credentials).length;
+            document.getElementById('statsCookies').textContent = 
+                data.filter(d => d.cookies).length;
+            document.getElementById('statsLocations').textContent = 
+                data.filter(d => d.location).length;
+            
+            // عرض البيانات
+            const container = document.getElementById('dataList');
+            
+            if (data.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                        <i class="fas fa-database" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.3;"></i>
+                        <p>لا توجد بيانات مسروقة بعد</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">أنشئ رابط وشاركه لجمع البيانات</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '<div class="grid grid-2">';
+            
+            data.slice(0, 12).forEach((item, index) => {
+                html += `
+                    <div class="service-card" onclick="showDataDetail(${index})" style="cursor: pointer;">
+                        <div class="service-icon">
+                            <i class="${item.serviceIcon || 'fas fa-user'}"></i>
+                        </div>
+                        <div class="service-name">${item.service || 'غير معروف'}</div>
+                        <div class="service-desc">
+                            ${item.credentials?.username || item.victimId}
+                        </div>
+                        <div style="font-size: 0.7rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                            ${item.timestamp || 'الآن'}
+                        </div>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+            
+            if (data.length > 12) {
+                html += `<div style="text-align: center; padding: 1rem; color: var(--text-secondary);">
+                    + ${data.length - 12} بيانات إضافية
+                </div>`;
+            }
+            
+            container.innerHTML = html;
+        }
+
+        function showDataDetail(index) {
+            const data = capturedData[index];
+            if (!data) return;
+            
+            const modal = document.getElementById('dataDetailModal');
+            const content = document.getElementById('detailContent');
+            
+            let html = '<div class="data-detail">';
+            
+            // المعلومات الأساسية
+            html += `
+                <div class="data-field">
+                    <div class="field-label">الخدمة</div>
+                    <div class="field-value">${data.service || 'غير معروف'}</div>
+                </div>
+                
+                <div class="data-field">
+                    <div class="field-label">معرف الضحية</div>
+                    <div class="field-value">${data.victimId || 'غير معروف'}</div>
+                </div>
+            `;
+            
+            // بيانات الدخول
+            if (data.credentials) {
+                html += `
+                    <div class="data-field">
+                        <div class="field-label">اسم المستخدم</div>
+                        <div class="field-value" style="color: var(--accent-green);">${data.credentials.username}</div>
+                    </div>
+                    
+                    <div class="data-field">
+                        <div class="field-label">كلمة المرور</div>
+                        <div class="field-value" style="font-family: monospace;">${'*'.repeat(data.credentials.password?.length || 8)}</div>
+                    </div>
+                `;
+            }
+            
+            // الموقع الجغرافي
+            if (data.location) {
+                html += `
+                    <div class="data-field">
+                        <div class="field-label">الموقع الجغرافي</div>
+                        <div class="field-value">
+                            <span class="ip-address">${data.location.ip}</span>
+                            ${data.location.city ? ` - ${data.location.city}` : ''}
+                            ${data.location.country ? `, ${data.location.country}` : ''}
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // المعلومات التقنية
+            if (data.userAgent) {
+                html += `
+                    <div class="data-field">
+                        <div class="field-label">معلومات المتصفح</div>
+                        <div class="field-value" style="font-size: 0.8rem;">${data.userAgent}</div>
+                    </div>
+                `;
+            }
+            
+            // الطابع الزمني
+            html += `
+                <div class="data-field">
+                    <div class="field-label">تاريخ الالتقاط</div>
+                    <div class="field-value">${data.timestamp || new Date().toLocaleString('ar-SA')}</div>
+                </div>
+            `;
+            
+            html += '</div>';
+            
+            // أزرار الإجراءات
+            html += `
+                <div class="btn-group" style="margin-top: 1.5rem;">
+                    <button class="btn btn-secondary" onclick="exportSingleData(${index})">
+                        <i class="fas fa-download"></i> تصدير
+                    </button>
+                    <button class="btn btn-secondary" onclick="deleteData(${index})">
+                        <i class="fas fa-trash"></i> حذف
+                    </button>
+                    <button class="btn btn-primary" onclick="testCredentials(${index})">
+                        <i class="fas fa-check"></i> اختبار
+                    </button>
+                </div>
+            `;
+            
+            content.innerHTML = html;
+            modal.style.display = 'flex';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('dataDetailModal').style.display = 'none';
+        }
+
+        function simulateCapture() {
+            const services = ['Facebook', 'Instagram', 'Gmail', 'PayPal', 'Netflix', 'Discord'];
+            const locations = [
+                {city: 'الرياض', country: 'السعودية', ip: '192.168.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255)},
+                {city: 'دبي', country: 'الإمارات', ip: '10.0.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255)},
+                {city: 'القاهرة', country: 'مصر', ip: '172.16.' + Math.floor(Math.random() * 255) + '.' + Math.floor(Math.random() * 255)}
+            ];
+            
+            const newData = {
+                victimId: 'SIM_' + Date.now(),
+                service: services[Math.floor(Math.random() * services.length)],
+                serviceIcon: 'fas fa-user-secret',
+                credentials: {
+                    username: 'user' + Math.floor(Math.random() * 1000),
+                    password: 'pass' + Math.floor(Math.random() * 10000)
+                },
+                location: locations[Math.floor(Math.random() * locations.length)],
+                cookies: Math.random() > 0.5,
+                userAgent: navigator.userAgent.substring(0, 80) + '...',
+                timestamp: new Date().toLocaleString('ar-SA')
+            };
+            
+            capturedData.unshift(newData);
+            if (capturedData.length > 100) capturedData.length = 100;
+            localStorage.setItem('lf_captured_data', JSON.stringify(capturedData));
+            
+            loadDashboardData();
+            showNotification('تمت محاكاة التقاط بيانات جديدة');
+            logActivity('محاكاة', 'بيانات جديدة', 'ناجحة');
+        }
+
+        function exportAllData() {
+            const data = {
+                exportedAt: new Date().toISOString(),
+                total: capturedData.length,
+                data: capturedData
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `linkforge_data_${Date.now()}.json`;
+            a.click();
+            
+            showNotification(`تم تصدير ${capturedData.length} سجل`);
+            logActivity('تصدير', 'جميع البيانات', `${capturedData.length} سجلات`);
+        }
+
+        function exportSingleData(index) {
+            const data = capturedData[index];
+            if (!data) return;
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `victim_${data.victimId || index}_${Date.now()}.json`;
+            a.click();
+            
+            showNotification('تم تصدير بيانات الضحية');
+            logActivity('تصدير', 'بيانات فردية', data.victimId || 'غير معروف');
+        }
+
+        function deleteData(index) {
+            if (confirm('هل تريد حذف هذه البيانات؟')) {
+                capturedData.splice(index, 1);
+                localStorage.setItem('lf_captured_data', JSON.stringify(capturedData));
+                loadDashboardData();
+                closeDetailModal();
+                showNotification('تم حذف البيانات');
+                logActivity('حذف', 'بيانات', `السجل ${index + 1}`);
+            }
+        }
+
+        function testCredentials(index) {
+            const data = capturedData[index];
+            showNotification(`اختبار بيانات ${data.service}... (محاكاة)`);
+            logActivity('اختبار', 'بيانات دخول', data.service);
+        }
+
+        function clearAllData() {
+            if (confirm('⚠️ سيتم حذف جميع البيانات المسروقة. هل أنت متأكد؟')) {
+                capturedData = [];
+                localStorage.setItem('lf_captured_data', JSON.stringify(capturedData));
+                loadDashboardData();
+                showNotification('تم مسح جميع البيانات');
+                logActivity('مسح', 'جميع البيانات', 'اكتمل');
+            }
+        }
+
+        function refreshStats() {
+            loadDashboardData();
+            showNotification('تم تحديث الإحصائيات');
+        }
+
+        // إدارة السجلات
+        function loadActivityLogs() {
+            const container = document.getElementById('logsTable');
+            
+            if (activityLogs.length === 0) {
+                container.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 2rem; color: var(--text-secondary);">لا توجد سجلات نشاط</td></tr>';
+                return;
+            }
+            
+            let html = '';
+            activityLogs.slice(0, 20).forEach(log => {
+                html += `
+                    <tr>
+                        <td style="font-size: 0.8rem;">${log.timestamp}</td>
+                        <td>${log.action}</td>
+                        <td style="font-size: 0.8rem;">${log.target}</td>
+                        <td><span class="badge">${log.status}</span></td>
+                    </tr>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+
+        function logActivity(action, target, status) {
+            const log = {
+                timestamp: new Date().toLocaleTimeString('ar-SA'),
+                action,
+                target,
+                status
+            };
+            
+            activityLogs.unshift(log);
+            if (activityLogs.length > 50) activityLogs.length = 50;
+            localStorage.setItem('lf_activity_logs', JSON.stringify(activityLogs));
+            
+            if (document.getElementById('logs').classList.contains('active')) {
+                loadActivityLogs();
+            }
+        }
+
+        function clearLogs() {
+            if (confirm('مسح سجل النشاط؟')) {
+                activityLogs = [];
+                localStorage.setItem('lf_activity_logs', JSON.stringify(activityLogs));
+                loadActivityLogs();
+                showNotification('تم مسح السجلات');
+            }
+        }
+
+        // وظائف مساعدة
+        function showNotification(text) {
+            const el = document.getElementById('notification');
+            document.getElementById('notificationText').textContent = text;
+            el.style.display = 'flex';
+            setTimeout(() => el.style.display = 'none', 3000);
+        }
+
+        function initScrollAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            document.querySelectorAll('.scroll-fade').forEach(el => observer.observe(el));
+        }
+
+        function startLiveUpdates() {
+            // محاكاة استقبال بيانات حية
+            setInterval(() => {
+                if (document.getElementById('dashboard').classList.contains('active')) {
+                    // يمكن إضافة تحديثات حية هنا
+                }
+            }, 10000);
+        }
+
+        // محاكاة استقبال بيانات من روابط التصييد
+        function simulateLiveDataCapture() {
+            if (Math.random() > 0.7) { // 30% فرصة
+                simulateCapture();
+            }
+        }
+
+        // تشغيل محاكاة الالتقاط التلقائي
+        setInterval(simulateLiveDataCapture, 30000);
+    </script>
+</body>
+</html>
